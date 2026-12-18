@@ -43,13 +43,16 @@ def run_cycle(
     batch_size: int,
     offset: int,
     force_detect_first: bool = False,
+    client: httpx.Client | None = None,
 ) -> int:
     """Send one batch of snapshots from simulated cameras to ai-server."""
     headers = {"X-API-Key": api_key}
     endpoint = f"{ai_server_url.rstrip('/')}/api/v1/ingest/snapshot"
     sent = 0
+    owns_client = client is None
+    active_client = client or httpx.Client(timeout=15.0)
 
-    with httpx.Client(timeout=15.0) as client:
+    try:
         for i in range(batch_size):
             cam_idx = (offset + i) % len(camera_ids)
             cam_id = camera_ids[cam_idx]
@@ -66,7 +69,7 @@ def run_cycle(
                 "force_detect": "true" if (force_detect_first and sent == 0) else "false",
             }
             try:
-                resp = client.post(endpoint, data=data, files=files, headers=headers)
+                resp = active_client.post(endpoint, data=data, files=files, headers=headers)
                 if resp.status_code == 200:
                     payload = resp.json()
                     det_cnt = payload.get("detections_count", 0)
@@ -76,6 +79,9 @@ def run_cycle(
                     print(f"[sim] {cam_id} HTTP {resp.status_code}: {resp.text[:120]}")
             except Exception as exc:
                 print(f"[sim] {cam_id} error: {exc}")
+    finally:
+        if owns_client:
+            active_client.close()
 
     return sent
 
@@ -110,20 +116,25 @@ def main() -> None:
             time.sleep(2)
 
     offset = 0
-    while True:
-        run_cycle(
-            ai_server_url=ai_server_url,
-            api_key=api_key,
-            camera_ids=camera_ids,
-            frames=frames,
-            batch_size=batch_size,
-            offset=offset,
-            force_detect_first=args.force_detect or (offset == 0 and random.random() < 0.5),
-        )
-        offset = (offset + batch_size) % len(camera_ids)
-        if args.once:
-            break
-        time.sleep(interval_sec)
+    with httpx.Client(timeout=15.0) as client:
+        while True:
+            try:
+                run_cycle(
+                    ai_server_url=ai_server_url,
+                    api_key=api_key,
+                    camera_ids=camera_ids,
+                    frames=frames,
+                    batch_size=batch_size,
+                    offset=offset,
+                    force_detect_first=args.force_detect or (offset == 0 and random.random() < 0.5),
+                    client=client,
+                )
+            except Exception as exc:
+                print(f"[sim] cycle error: {exc}")
+            offset = (offset + batch_size) % len(camera_ids)
+            if args.once:
+                break
+            time.sleep(interval_sec)
 
 
 if __name__ == "__main__":

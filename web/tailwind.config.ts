@@ -1,8 +1,12 @@
+import path from 'node:path';
 import type { Config } from 'tailwindcss';
 import forms from '@tailwindcss/forms';
 
 const config: Config = {
-  content: ['./index.html', './src/**/*.{ts,tsx}'],
+  content: [
+    path.resolve(__dirname, 'index.html'),
+    path.resolve(__dirname, 'src/**/*.{ts,tsx}'),
+  ],
   theme: {
     extend: {
       colors: {
