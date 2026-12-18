@@ -1,0 +1,277 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Complaints — Wai CIMS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F6F5C',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E0F2EC',
+        'on-primary-container': '#0E3D31',
+        'secondary': '#E39B2D',
+        'on-secondary': '#2A1800',
+        'secondary-container': '#FFF3DB',
+        'on-secondary-container': '#643F00',
+        'error': '#C8453B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FDECEB',
+        'on-error-container': '#6E1D17',
+        'warning': '#B4690E',
+        'on-warning': '#101010',
+        'warning-container': '#FFF3DB',
+        'on-warning-container': '#643F00',
+        'success': '#237A4B',
+        'on-success': '#FFFFFF',
+        'success-container': '#E5F5EC',
+        'on-success-container': '#0D4727',
+        'background': '#FAF7F2',
+        'on-background': '#1B2421',
+        'surface': '#FAF7F2',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F4F0E8',
+        'surface-container': '#EDE8DE',
+        'surface-container-high': '#E6E0D4',
+        'on-surface': '#1B2421',
+        'on-surface-variant': '#4A5651',
+        'outline': '#737D78',
+        'outline-variant': '#DDD6C8',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans"', 'sans-serif'],
+        'headline': ['"Noto Sans"', 'sans-serif'],
+        'title': ['"Noto Sans"', 'sans-serif'],
+        'body': ['"Mukta"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-surface antialiased">
+  <div class="min-h-[884px] bg-background text-on-surface flex flex-col max-w-[430px] mx-auto pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-30 px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../home/Home.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to home" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div>
+          <h1 class="font-headline text-title-md text-on-surface leading-tight" data-design-text-token="title-md">My complaints</h1>
+          <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">माझ्या तक्रारी · 3 total</p>
+        </div>
+      </div>
+      <a href="../report-issue/ReportIssue.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm hover:opacity-90 transition-opacity duration-state-change" data-design-text-token="label-sm">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+        New
+      </a>
+    </header>
+
+    <main class="flex-1 px-page-margin pt-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Complaint 1: Action Taken -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">WAI-2026-1084</span>
+            <h2 class="font-title text-title-md text-on-surface mt-gutter-xs" data-design-text-token="title-md">Leaking water pipeline near temple</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Main Bazaar Road · Today, 09:20 AM</p>
+          </div>
+          <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">engineering</span>
+            <span data-design-text-token="label-sm">Action taken</span>
+          </span>
+        </header>
+
+        <!-- Tracking Timeline -->
+        <ol class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+          <li class="flex items-start gap-gutter-sm">
+            <span class="w-5 h-5 rounded-full bg-success text-on-success inline-flex items-center justify-center shrink-0 mt-0.5">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check</span>
+            </span>
+            <div class="flex-1">
+              <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Complaint registered · <span class="tabular-nums text-on-surface-variant">09:20 AM</span></p>
+            </div>
+          </li>
+          <li class="flex items-start gap-gutter-sm">
+            <span class="w-5 h-5 rounded-full bg-success text-on-success inline-flex items-center justify-center shrink-0 mt-0.5">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check</span>
+            </span>
+            <div class="flex-1">
+              <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Assigned to Ward 2 Water Desk · <span class="tabular-nums text-on-surface-variant">09:35 AM</span></p>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Municipal update: Repair van dispatched with valve seal kit.</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-gutter-sm">
+            <span class="w-5 h-5 rounded-full bg-surface-container border border-outline inline-flex items-center justify-center shrink-0 mt-0.5">
+              <span class="w-2 h-2 rounded-full bg-outline" aria-hidden="true"></span>
+            </span>
+            <div class="flex-1">
+              <p class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Resolution confirmation pending</p>
+            </div>
+          </li>
+        </ol>
+      </article>
+
+      <!-- Complaint 2: Under Review -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">WAI-2026-1041</span>
+            <h2 class="font-title text-title-md text-on-surface mt-gutter-xs" data-design-text-token="title-md">Irregular garbage pickup at lane 3</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Brahmanshahi · Yesterday, 04:15 PM</p>
+          </div>
+          <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+            <span data-design-text-token="label-sm">Under review</span>
+          </span>
+        </header>
+
+        <ol class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+          <li class="flex items-start gap-gutter-sm">
+            <span class="w-5 h-5 rounded-full bg-success text-on-success inline-flex items-center justify-center shrink-0 mt-0.5">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check</span>
+            </span>
+            <div class="flex-1">
+              <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Complaint registered · <span class="tabular-nums text-on-surface-variant">Yesterday</span></p>
+            </div>
+          </li>
+          <li class="flex items-start gap-gutter-sm">
+            <span class="w-5 h-5 rounded-full bg-secondary text-on-secondary inline-flex items-center justify-center shrink-0 mt-0.5">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">visibility</span>
+            </span>
+            <div class="flex-1">
+              <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Reviewed by Sanitation Supervisor</p>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Municipal update: Morning collection van route updated for 7:30 AM.</p>
+            </div>
+          </li>
+        </ol>
+      </article>
+
+      <!-- Complaint 3: Resolved -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">WAI-2026-0972</span>
+            <h2 class="font-title text-title-md text-on-surface mt-gutter-xs" data-design-text-token="title-md">Street light flickering near school</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Ganpati Aali · 12 Dec 2026</p>
+          </div>
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-sm">Resolved</span>
+          </span>
+        </header>
+
+        <ol class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+          <li class="flex items-start gap-gutter-sm">
+            <span class="w-5 h-5 rounded-full bg-success text-on-success inline-flex items-center justify-center shrink-0 mt-0.5">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check</span>
+            </span>
+            <div class="flex-1">
+              <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">LED fixture replaced · <span class="tabular-nums text-on-surface-variant">13 Dec 2026</span></p>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Municipal update: Electrical team tested pole #18 and closed ticket.</p>
+            </div>
+          </li>
+        </ol>
+      </article>
+
+    </main>
+
+    <!-- Shared Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-40 bg-surface-container-lowest border-t border-outline-variant">
+      <div class="max-w-[430px] mx-auto grid grid-cols-5 h-16">
+        <a href="../home/Home.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs text-primary">
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-primary-container inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+          </span>
+          <span class="font-label text-label-sm font-semibold" data-design-text-token="label-sm">Home</span>
+        </a>
+        <a href="../alerts/Alerts.html" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+          <span class="px-gutter-md py-gutter-xs rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Alerts</span>
+        </a>
+        <a href="../report-issue/ReportIssue.html" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+          <span class="px-gutter-md py-gutter-xs rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add_box</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Report</span>
+        </a>
+        <a href="../live-city-map/LiveCityMap.html" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+          <span class="px-gutter-md py-gutter-xs rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">map</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Map</span>
+        </a>
+        <a href="../profile-settings/ProfileSettings.html" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+          <span class="px-gutter-md py-gutter-xs rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+
+</body></html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report an Issue — Wai CIMS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F6F5C',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E0F2EC',
+        'on-primary-container': '#0E3D31',
+        'secondary': '#E39B2D',
+        'on-secondary': '#2A1800',
+        'secondary-container': '#FFF3DB',
+        'on-secondary-container': '#643F00',
+        'error': '#C8453B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FDECEB',
+        'on-error-container': '#6E1D17',
+        'warning': '#B4690E',
+        'on-warning': '#101010',
+        'warning-container': '#FFF3DB',
+        'on-warning-container': '#643F00',
+        'success': '#237A4B',
+        'on-success': '#FFFFFF',
+        'success-container': '#E5F5EC',
+        'on-success-container': '#0D4727',
+        'background': '#FAF7F2',
+        'on-background': '#1B2421',
+        'surface': '#FAF7F2',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F4F0E8',
+        'surface-container': '#EDE8DE',
+        'surface-container-high': '#E6E0D4',
+        'on-surface': '#1B2421',
+        'on-surface-variant': '#4A5651',
+        'outline': '#737D78',
+        'outline-variant': '#DDD6C8',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans"', 'sans-serif'],
+        'headline': ['"Noto Sans"', 'sans-serif'],
+        'title': ['"Noto Sans"', 'sans-serif'],
+        'body': ['"Mukta"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-surface antialiased">
+  <div class="min-h-[884px] bg-background text-on-surface flex flex-col max-w-[430px] mx-auto pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Shared Destination Header -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-30 px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-9 h-9 rounded-full bg-primary-container border border-outline-variant flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg viewBox="0 0 36 36" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 5L27 10V17C27 22.8 23.1 27.9 18 29.5C12.9 27.9 9 22.8 9 17V10L18 5Z" stroke="#1F6F5C" stroke-width="2" fill="#FFFFFF"></path>
+            <path d="M13 17C13 14.2 15.2 12 18 12C20.8 12 23 14.2 23 17" stroke="#E39B2D" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M11.5 21C13.2 19.8 14.8 19.8 16.5 21C18.2 22.2 19.8 22.2 21.5 21C22.6 20.2 23.6 20 24.5 20.3" stroke="#1F6F5C" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <div>
+          <p class="font-headline text-title-md text-on-surface leading-tight" data-design-text-token="title-md">Wai CIMS</p>
+          <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Wai Municipal Office · वाई नगरपरिषद</p>
+        </div>
+      </div>
+      <a href="../city-health/CityHealth.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm hover:opacity-90 transition-opacity duration-state-change">
+        <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+        <span class="tabular-nums" data-design-text-token="label-sm">98/100</span>
+      </a>
+    </header>
+
+    <main class="flex-1 px-page-margin pt-gutter-xl flex flex-col gap-gutter-xl">
+
+      <section>
+        <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Report an issue</h1>
+        <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs" data-design-text-token="body-md">
+          Send a civic complaint directly to the Wai Municipal Office · तक्रार नोंदवा
+        </p>
+      </section>
+
+      <form action="../report-success/ReportSuccess.html" method="get" class="flex flex-col gap-gutter-xl">
+
+        <!-- Step 1: Category -->
+        <fieldset class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <legend class="sr-only">Step 1: Choose category</legend>
+          <div class="flex items-center justify-between">
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">1. Select category</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Required</span>
+          </div>
+          <div class="flex flex-wrap gap-gutter-sm">
+            <button type="button" data-cat="Water" data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" aria-pressed="true" class="cat-chip inline-flex items-center gap-gutter-xs min-h-11 px-gutter-lg py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">water_drop</span>
+              <span data-design-text-token="label-md">Water</span>
+            </button>
+            <button type="button" data-cat="Waste" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="cat-chip inline-flex items-center gap-gutter-xs min-h-11 px-gutter-lg py-gutter-xs rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+              <span data-design-text-token="label-md">Waste</span>
+            </button>
+            <button type="button" data-cat="Traffic" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="cat-chip inline-flex items-center gap-gutter-xs min-h-11 px-gutter-lg py-gutter-xs rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">traffic</span>
+              <span data-design-text-token="label-md">Traffic</span>
+            </button>
+            <button type="button" data-cat="Safety" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="cat-chip inline-flex items-center gap-gutter-xs min-h-11 px-gutter-lg py-gutter-xs rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shield</span>
+              <span data-design-text-token="label-md">Safety</span>
+            </button>
+            <button type="button" data-cat="Infrastructure" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="cat-chip inline-flex items-center gap-gutter-xs min-h-11 px-gutter-lg py-gutter-xs rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">construction</span>
+              <span data-design-text-token="label-md">Roads &amp; Lights</span>
+            </button>
+          </div>
+        </fieldset>
+
+        <!-- Step 2: Photo Upload -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">2. Add a photo</h2>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Helpful</span>
+          </div>
+          <label class="flex flex-col items-center justify-center gap-gutter-sm p-gutter-xl rounded border-2 border-dashed border-outline-variant bg-surface-container-low cursor-pointer hover:border-primary transition-colors duration-state-change text-center">
+            <span class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">photo_camera</span>
+            </span>
+            <span class="font-label text-label-lg text-primary" data-design-text-token="label-lg">Take photo or choose from gallery</span>
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Clear daylight photo helps our team act faster</span>
+            <input type="file" accept="image/*" class="sr-only">
+          </label>
+        </section>
+
+        <!-- Step 3: Auto-detected Location -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">3. Location</h2>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">my_location</span>
+              Auto-detected
+            </span>
+          </div>
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Street or landmark in Wai</span>
+            <div class="relative flex items-center">
+              <span class="absolute left-gutter-md text-primary pointer-events-none" aria-hidden="true">
+                <span class="material-symbols-outlined text-[20px]">location_on</span>
+              </span>
+              <input type="text" value="Main Bazaar Road, Near Datta Mandir, Wai 412803" class="w-full min-h-[48px] pl-10 pr-gutter-lg py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+          </label>
+        </section>
+
+        <!-- Step 4: Description -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">4. Describe the issue</h2>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Details (English or मराठी)</span>
+            <textarea rows="3" placeholder="e.g. Roadside water pipe leaking since morning near the temple corner..." class="w-full p-gutter-md rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary"></textarea>
+          </label>
+        </section>
+
+        <!-- Submit Button -->
+        <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[52px] px-gutter-xl py-gutter-md rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">send</span>
+          <span data-design-text-token="label-lg">Submit complaint</span>
+        </button>
+
+      </form>
+    </main>
+
+    <!-- Shared Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-40 bg-surface-container-lowest border-t border-outline-variant">
+      <div class="max-w-[430px] mx-auto grid grid-cols-5 h-16">
+        <a href="../home/Home.html" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+          <span class="px-gutter-md py-gutter-xs rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+        </a>
+        <a href="../alerts/Alerts.html" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+          <span class="px-gutter-md py-gutter-xs rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Alerts</span>
+        </a>
+        <a href="../report-issue/ReportIssue.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs text-primary">
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-primary-container inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">add_box</span>
+          </span>
+          <span class="font-label text-label-sm font-semibold" data-design-text-token="label-sm">Report</span>
+        </a>
+        <a href="../live-city-map/LiveCityMap.html" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+          <span class="px-gutter-md py-gutter-xs rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">map</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Map</span>
+        </a>
+        <a href="../profile-settings/ProfileSettings.html" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+          <span class="px-gutter-md py-gutter-xs rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const chips = document.querySelectorAll('.cat-chip');
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          chips.forEach((c) => {
+            const active = c === chip;
+            c.setAttribute('aria-pressed', active ? 'true' : 'false');
+            c.classList.toggle('bg-primary', active);
+            c.classList.toggle('text-on-primary', active);
+            c.classList.toggle('bg-surface-container-lowest', !active);
+            c.classList.toggle('text-on-surface', !active);
+            c.classList.toggle('border', !active);
+            c.classList.toggle('border-outline-variant', !active);
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

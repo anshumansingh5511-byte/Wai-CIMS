@@ -1,0 +1,77 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: wai-cims-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-wai_cims}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-wai_cims_secret}
+      POSTGRES_DB: ${POSTGRES_DB:-wai_cims_db}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-wai_cims} -d ${POSTGRES_DB:-wai_cims_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  cims-server:
+    build:
+      context: ./cims-server
+    container_name: wai-cims-server
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-wai_cims}:${POSTGRES_PASSWORD:-wai_cims_secret}@postgres:5432/${POSTGRES_DB:-wai_cims_db}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-change-this-in-production-wai-cims-super-secret-key}
+      DEV_MOCK_OTP: ${DEV_MOCK_OTP:-123456}
+      CIMS_INGEST_API_KEY: ${CIMS_INGEST_API_KEY:-wai-cims-ingest-key-dev-change-in-prod}
+      AI_SERVER_URL: http://ai-server:8001
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080,http://localhost:5173,http://localhost:3000}
+    volumes:
+      - cims_media:/app/media
+    ports:
+      - "8000:8000"
+
+  ai-server:
+    build:
+      context: ./ai-server
+    container_name: wai-ai-server
+    depends_on:
+      - cims-server
+    environment:
+      AI_INGEST_API_KEY: ${AI_INGEST_API_KEY:-wai-ai-ingest-key-dev-change-in-prod}
+      CIMS_SERVER_URL: http://cims-server:8000
+      CIMS_INGEST_API_KEY: ${CIMS_INGEST_API_KEY:-wai-cims-ingest-key-dev-change-in-prod}
+      AI_DETECTOR_MODE: ${AI_DETECTOR_MODE:-mock}
+      AI_CONFIDENCE_THRESHOLD: ${AI_CONFIDENCE_THRESHOLD:-0.72}
+    ports:
+      - "8001:8001"
+
+  camera-simulator:
+    build:
+      context: ./camera-simulator
+    container_name: wai-camera-simulator
+    depends_on:
+      - ai-server
+      - cims-server
+    environment:
+      AI_SERVER_URL: http://ai-server:8001
+      AI_INGEST_API_KEY: ${AI_INGEST_API_KEY:-wai-ai-ingest-key-dev-change-in-prod}
+      SIMULATOR_INTERVAL_SECONDS: ${SIMULATOR_INTERVAL_SECONDS:-30}
+      SIMULATOR_BATCH_SIZE: ${SIMULATOR_BATCH_SIZE:-10}
+      SIMULATOR_CAMERA_COUNT: ${SIMULATOR_CAMERA_COUNT:-100}
+
+  web:
+    build:
+      context: ./web
+    container_name: wai-cims-web
+    depends_on:
+      - cims-server
+      - ai-server
+    ports:
+      - "8080:80"
+
+volumes:
+  postgres_data:
+  cims_media:

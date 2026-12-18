@@ -1,0 +1,374 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Abnormality Events — Wai Municipal Command Center</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F6F5C',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E0F2EC',
+        'on-primary-container': '#0E3D31',
+        'secondary': '#E39B2D',
+        'on-secondary': '#2A1800',
+        'secondary-container': '#FFF3DB',
+        'on-secondary-container': '#643F00',
+        'error': '#C8453B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FDECEB',
+        'on-error-container': '#6E1D17',
+        'warning': '#B4690E',
+        'on-warning': '#101010',
+        'warning-container': '#FFF3DB',
+        'on-warning-container': '#643F00',
+        'success': '#237A4B',
+        'on-success': '#FFFFFF',
+        'success-container': '#E5F5EC',
+        'on-success-container': '#0D4727',
+        'background': '#FAF7F2',
+        'on-background': '#1B2421',
+        'surface': '#FAF7F2',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F4F0E8',
+        'surface-container': '#EDE8DE',
+        'surface-container-high': '#E6E0D4',
+        'on-surface': '#1B2421',
+        'on-surface-variant': '#4A5651',
+        'outline': '#737D78',
+        'outline-variant': '#DDD6C8',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans"', 'sans-serif'],
+        'headline': ['"Noto Sans"', 'sans-serif'],
+        'title': ['"Noto Sans"', 'sans-serif'],
+        'body': ['"Mukta"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-surface antialiased">
+  <div class="min-h-[1024px] bg-background text-on-surface flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar -->
+    <aside id="cmd-sidebar" class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 bg-surface-container-lowest border-r border-outline-variant min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="px-gutter-lg py-gutter-lg border-b border-outline-variant flex items-center gap-gutter-md">
+        <div class="w-9 h-9 rounded-full bg-primary-container border border-outline-variant flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg viewBox="0 0 36 36" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 5L27 10V17C27 22.8 23.1 27.9 18 29.5C12.9 27.9 9 22.8 9 17V10L18 5Z" stroke="#1F6F5C" stroke-width="2" fill="#FFFFFF"></path>
+            <path d="M13 17C13 14.2 15.2 12 18 12C20.8 12 23 14.2 23 17" stroke="#E39B2D" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M11.5 21C13.2 19.8 14.8 19.8 16.5 21C18.2 22.2 19.8 22.2 21.5 21C22.6 20.2 23.6 20 24.5 20.3" stroke="#1F6F5C" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <div>
+          <p class="font-headline text-title-md text-on-surface leading-tight" data-design-text-token="title-md">Wai CIMS</p>
+          <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Command Center</p>
+        </div>
+      </div>
+
+      <nav aria-label="Command center navigation" class="flex-1 p-gutter-md flex flex-col gap-gutter-xs">
+        <a href="../cmd-overview/CommandOverview.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="label-md">Overview</span>
+        </a>
+        <a href="../cmd-live-cameras/CommandLiveCameras.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">videocam</span>
+          <span data-design-text-token="label-md">Live Cameras</span>
+        </a>
+        <a href="../cmd-ai-events/CommandAiEvents.html" aria-current="page" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-md">
+          <span class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">smart_toy</span>
+            <span data-design-text-token="label-md">AI Abnormality Events</span>
+          </span>
+          <span class="px-gutter-xs py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">5</span>
+        </a>
+        <a href="../cmd-citizen-reports/CommandCitizenReports.html" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+          <span class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">assignment</span>
+            <span data-design-text-token="label-md">Citizen Reports</span>
+          </span>
+          <span class="px-gutter-xs py-0.5 rounded-full bg-surface-container text-on-surface font-label text-label-sm tabular-nums" data-design-text-token="label-sm">12</span>
+        </a>
+        <a href="../cmd-camera-health/CommandCameraHealth.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">monitor_heart</span>
+          <span data-design-text-token="label-md">Camera Health</span>
+        </a>
+        <a href="../cmd-camera-health/CommandCameraHealth.html#reports" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">summarize</span>
+          <span data-design-text-token="label-md">Reports</span>
+        </a>
+        <a href="../cmd-settings/CommandSettings.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-md">Settings</span>
+        </a>
+      </nav>
+
+      <div class="p-gutter-lg border-t border-outline-variant bg-surface-container-low">
+        <p class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Control Room 1 · Wai</p>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Shift A · 07:00 – 15:00</p>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Bar -->
+      <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-20 px-gutter-lg lg:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md flex-1 max-w-md">
+          <button type="button" id="menu-toggle" aria-label="Toggle navigation" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant text-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="relative flex-1">
+            <span class="absolute left-gutter-md top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none" aria-hidden="true">
+              <span class="material-symbols-outlined text-[18px]">search</span>
+            </span>
+            <input type="search" placeholder="Filter events by camera or type..." class="w-full min-h-[40px] pl-9 pr-gutter-md py-gutter-xs rounded bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-md placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <a href="../cmd-ai-events/CommandAiEvents.html" aria-label="5 pending notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-error text-on-error font-label text-label-sm inline-flex items-center justify-center tabular-nums" data-design-text-token="label-sm">5</span>
+          </a>
+          <div class="hidden sm:flex items-center gap-gutter-sm pl-gutter-sm border-l border-outline-variant">
+            <span class="w-9 h-9 rounded-full bg-primary text-on-primary inline-flex items-center justify-center font-label text-label-md">SK</span>
+            <div>
+              <p class="font-label text-label-md text-on-surface leading-tight" data-design-text-token="label-md">Suresh Kulkarni</p>
+              <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Senior Operator</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-xl">
+
+        <div>
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">AI abnormality events</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Select a detection to verify snapshot, assign a field team, or publish to the Wai CIMS citizen app</p>
+        </div>
+
+        <!-- Split View: Table (7 cols) + Detail Panel (5 cols) -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Table -->
+          <section aria-label="Abnormality detection queue" class="xl:col-span-7 bg-surface-container-lowest border border-outline-variant rounded shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-surface-container-low border-b border-outline-variant font-label text-label-sm text-on-surface-variant">
+                    <th class="py-gutter-md px-gutter-lg">Event</th>
+                    <th class="py-gutter-md px-gutter-lg">Camera</th>
+                    <th class="py-gutter-md px-gutter-lg">Confidence</th>
+                    <th class="py-gutter-md px-gutter-lg">Status</th>
+                    <th class="py-gutter-md px-gutter-lg text-right">Time</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant font-body text-body-md">
+                  <tr class="event-row bg-primary-container/40 cursor-pointer hover:bg-surface-container-low" data-id="EVT-9042" data-title="Blocked storm drain &amp; waterlogging" data-camera="CAM-WAI-04 · Krishna Ghat" data-time="09:14 AM" data-confidence="94%" data-box="Blocked drain detected" data-img="../../images/alert_water_ghat.jpg">
+                    <td class="py-gutter-md px-gutter-lg">
+                      <p class="font-semibold text-on-surface">Blocked storm drain</p>
+                      <p class="font-mono text-mono-sm text-on-surface-variant">EVT-9042</p>
+                    </td>
+                    <td class="py-gutter-md px-gutter-lg text-on-surface-variant">CAM-WAI-04</td>
+                    <td class="py-gutter-md px-gutter-lg font-mono text-mono-sm tabular-nums">94%</td>
+                    <td class="py-gutter-md px-gutter-lg">
+                      <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm">Pending</span>
+                    </td>
+                    <td class="py-gutter-md px-gutter-lg text-right font-mono text-mono-sm tabular-nums">09:14 AM</td>
+                  </tr>
+
+                  <tr class="event-row cursor-pointer hover:bg-surface-container-low" data-id="EVT-9041" data-title="Market hour traffic congestion" data-camera="CAM-WAI-01 · Main Bazaar Road" data-time="08:48 AM" data-confidence="91%" data-box="Congestion cluster" data-img="../../images/alert_traffic_bazaar.jpg">
+                    <td class="py-gutter-md px-gutter-lg">
+                      <p class="font-semibold text-on-surface">Traffic congestion</p>
+                      <p class="font-mono text-mono-sm text-on-surface-variant">EVT-9041</p>
+                    </td>
+                    <td class="py-gutter-md px-gutter-lg text-on-surface-variant">CAM-WAI-01</td>
+                    <td class="py-gutter-md px-gutter-lg font-mono text-mono-sm tabular-nums">91%</td>
+                    <td class="py-gutter-md px-gutter-lg">
+                      <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Reviewing</span>
+                    </td>
+                    <td class="py-gutter-md px-gutter-lg text-right font-mono text-mono-sm tabular-nums">08:48 AM</td>
+                  </tr>
+
+                  <tr class="event-row cursor-pointer hover:bg-surface-container-low" data-id="EVT-9039" data-title="Waste bin overflow at collection point" data-camera="CAM-WAI-12 · Dhom Road" data-time="07:55 AM" data-confidence="88%" data-box="Overflowing bin" data-img="../../images/alert_waste_dhom.jpg">
+                    <td class="py-gutter-md px-gutter-lg">
+                      <p class="font-semibold text-on-surface">Waste bin overflow</p>
+                      <p class="font-mono text-mono-sm text-on-surface-variant">EVT-9039</p>
+                    </td>
+                    <td class="py-gutter-md px-gutter-lg text-on-surface-variant">CAM-WAI-12</td>
+                    <td class="py-gutter-md px-gutter-lg font-mono text-mono-sm tabular-nums">88%</td>
+                    <td class="py-gutter-md px-gutter-lg">
+                      <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Assigned</span>
+                    </td>
+                    <td class="py-gutter-md px-gutter-lg text-right font-mono text-mono-sm tabular-nums">07:55 AM</td>
+                  </tr>
+
+                  <tr class="event-row cursor-pointer hover:bg-surface-container-low" data-id="EVT-9034" data-title="Tilted street light pole" data-camera="CAM-WAI-27 · Ganpati Aali" data-time="Yesterday" data-confidence="96%" data-box="Pole tilt &gt; 12 deg" data-img="../../images/alert_streetlight_aali.jpg">
+                    <td class="py-gutter-md px-gutter-lg">
+                      <p class="font-semibold text-on-surface">Tilted street light</p>
+                      <p class="font-mono text-mono-sm text-on-surface-variant">EVT-9034</p>
+                    </td>
+                    <td class="py-gutter-md px-gutter-lg text-on-surface-variant">CAM-WAI-27</td>
+                    <td class="py-gutter-md px-gutter-lg font-mono text-mono-sm tabular-nums">96%</td>
+                    <td class="py-gutter-md px-gutter-lg">
+                      <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Published</span>
+                    </td>
+                    <td class="py-gutter-md px-gutter-lg text-right font-mono text-mono-sm tabular-nums">Yesterday</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Detail Panel -->
+          <aside aria-label="Selected event review" class="xl:col-span-5 bg-surface-container-lowest border border-outline-variant rounded shadow-sm overflow-hidden flex flex-col">
+            <div class="relative">
+              <img id="detail-img" src="images/image_1.png" alt="Selected AI detection snapshot" class="w-full h-56 object-cover">
+              <div class="absolute left-[22%] top-[44%] w-[48%] h-[40%] border-2 border-secondary rounded-sm pointer-events-none">
+                <span id="detail-box" class="inline-flex items-center px-gutter-sm py-0.5 bg-secondary text-on-secondary font-label text-label-sm rounded-sm -mt-6">
+                  Blocked drain detected
+                </span>
+              </div>
+            </div>
+
+            <div class="p-gutter-lg flex flex-col gap-gutter-lg">
+              <div>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span id="detail-id" class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">EVT-9042</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+                    Confidence: <strong id="detail-conf">94%</strong>
+                  </span>
+                </div>
+                <h2 id="detail-title" class="font-headline text-headline-md text-on-surface mt-gutter-xs" data-design-text-token="headline-md">
+                  Blocked storm drain &amp; waterlogging
+                </h2>
+                <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs" data-design-text-token="body-md">
+                  <span id="detail-camera">CAM-WAI-04 · Krishna Ghat</span> · <span id="detail-time" class="tabular-nums">09:14 AM</span>
+                </p>
+              </div>
+
+              <!-- Operator Action Buttons -->
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <button type="button" class="min-h-[44px] px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-md hover:opacity-95 transition-opacity duration-state-change">
+                  Confirm
+                </button>
+                <button type="button" class="min-h-[44px] px-gutter-md py-gutter-xs rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change">
+                  Dismiss
+                </button>
+                <button type="button" class="min-h-[44px] px-gutter-md py-gutter-xs rounded bg-surface-container-lowest text-primary border border-outline-variant font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">
+                  Assign team
+                </button>
+                <button type="button" class="min-h-[44px] px-gutter-md py-gutter-xs rounded bg-secondary text-on-secondary font-label text-label-md hover:opacity-95 transition-opacity duration-state-change">
+                  Publish to citizen app
+                </button>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('menu-toggle');
+      const sidebar = document.getElementById('cmd-sidebar');
+      if (btn && sidebar) {
+        btn.addEventListener('click', () => {
+          sidebar.classList.toggle('hidden');
+          sidebar.classList.toggle('fixed');
+          sidebar.classList.toggle('inset-y-0');
+          sidebar.classList.toggle('left-0');
+          sidebar.classList.toggle('z-50');
+          sidebar.classList.toggle('w-64');
+        });
+      }
+
+      const rows = document.querySelectorAll('.event-row');
+      const detailImg = document.getElementById('detail-img');
+      const detailBox = document.getElementById('detail-box');
+      const detailId = document.getElementById('detail-id');
+      const detailConf = document.getElementById('detail-conf');
+      const detailTitle = document.getElementById('detail-title');
+      const detailCamera = document.getElementById('detail-camera');
+      const detailTime = document.getElementById('detail-time');
+
+      rows.forEach((row) => {
+        row.addEventListener('click', () => {
+          rows.forEach((r) => r.classList.remove('bg-primary-container/40'));
+          row.classList.add('bg-primary-container/40');
+          detailImg.src = row.dataset.img;
+          detailBox.textContent = row.dataset.box;
+          detailId.textContent = row.dataset.id;
+          detailConf.textContent = row.dataset.confidence;
+          detailTitle.textContent = row.dataset.title;
+          detailCamera.textContent = row.dataset.camera;
+          detailTime.textContent = row.dataset.time;
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
