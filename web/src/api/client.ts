@@ -12,7 +12,19 @@ import type {
   User,
 } from './types';
 
-const API_BASE = '/api/v1';
+import { demoRequest } from './demoStore';
+
+const CONFIGURED_API_BASE = import.meta.env.VITE_API_BASE_URL?.trim();
+const API_BASE = CONFIGURED_API_BASE ? CONFIGURED_API_BASE.replace(/\/$/, '') : '/api/v1';
+
+export function isDemoMode(): boolean {
+  if (CONFIGURED_API_BASE) return false;
+  if (import.meta.env.VITE_DEMO_MODE === 'true') return true;
+  if (typeof window !== 'undefined' && window.location.hostname.endsWith('.vercel.app')) {
+    return true;
+  }
+  return false;
+}
 
 export const TOKEN_STORAGE_KEY = 'wai_cims_tokens';
 
@@ -86,6 +98,9 @@ export async function apiRequest<T>(
   path: string,
   options: RequestInit & { auth?: boolean } = {},
 ): Promise<T> {
+  if (isDemoMode()) {
+    return demoRequest<T>(path, options);
+  }
   const { auth = true, headers: customHeaders, ...rest } = options;
   const headers = new Headers(customHeaders);
   if (!(rest.body instanceof FormData) && !headers.has('Content-Type')) {

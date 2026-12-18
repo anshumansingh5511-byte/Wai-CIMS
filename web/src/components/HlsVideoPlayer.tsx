@@ -20,8 +20,11 @@ export function HlsVideoPlayer({
   const [useImageFallback, setUseImageFallback] = useState<boolean>(isOffline);
 
   useEffect(() => {
-    setUseImageFallback(isOffline);
-    if (isOffline || !streamUrl) return;
+    if (isOffline || !streamUrl) {
+      setUseImageFallback(true);
+      return;
+    }
+    setUseImageFallback(false);
 
     const video = videoRef.current;
     if (!video) return;

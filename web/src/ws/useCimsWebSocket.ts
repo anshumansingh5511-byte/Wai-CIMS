@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
+import { isDemoMode } from '../api/client';
 import { useAuth } from '../auth/AuthContext';
 
 export function useCimsWebSocket() {
@@ -7,6 +8,7 @@ export function useCimsWebSocket() {
   const { accessToken } = useAuth();
 
   useEffect(() => {
+    if (isDemoMode()) return;
     const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
     const tokenParam = accessToken ? `?token=${encodeURIComponent(accessToken)}` : '';
     const wsUrl = `${proto}//${window.location.host}/ws${tokenParam}`;

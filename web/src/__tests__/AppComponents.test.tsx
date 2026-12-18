@@ -8,6 +8,7 @@ import { ProtectedRoute } from '../auth/ProtectedRoute';
 import { AlertsPage } from '../citizen/AlertsPage';
 import { ProfilePage } from '../citizen/ProfilePage';
 import { api, setStoredTokens } from '../api/client';
+import { demoRequest } from '../api/demoStore';
 
 function renderWithProviders(ui: React.ReactElement, initialRoute = '/app') {
   const qc = new QueryClient({
@@ -150,5 +151,13 @@ describe('Wai CIMS Frontend Components', () => {
     expect(screen.getByText('Profile & settings')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /मराठी/i }));
     expect(await screen.findByText('प्रोफाइल व सेटिंग्ज')).toBeInTheDocument();
+  });
+
+  it('serves standalone demo mode data and enforces ops role checks', async () => {
+    const status = await demoRequest<{ cameras_online: number; cameras_total: number }>('/public/city-status');
+    expect(status.cameras_online).toBe(98);
+    expect(status.cameras_total).toBe(100);
+
+    await expect(demoRequest('/ops/events')).rejects.toThrow(/Authentication credentials/);
   });
 });
